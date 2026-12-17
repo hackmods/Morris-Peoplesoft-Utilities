@@ -14,5 +14,6 @@ This directory is a portable prompt toolkit, separate from extension runtime cod
 - Intake, handoffs and output lists are conditional on task need. Keep the default single-agent workflow; delegate independent work only when authorized and worth the added context/coordination.
 - Keep template copies under local-templates generic and unfilled. Filled pillar specialists belong outside this public repo and are never package inputs.
 - Add source provenance, explicit uncertainty, caller/row context, valid exceptions, output/validation criteria and a discriminating evaluation case for each prompt. Never force current-row logic onto intentional history or infer row access from role names alone.
+- Support every PeopleTools behavior claim with public Oracle documentation for the target release. Do not add facts taken from Oracle program files, internal formats or a private system, even when they are correct.
 - Run `npm run check:agents` for catalog/link/export parity. Packaging uses an explicit file list, not a recursive archive of this directory. Model rubrics are not executed behavioral tests; source/structural checks do not establish IDE or real-system compatibility.
 - Package with `npm run package:agents`; nothing here belongs in the Chrome extension zip.
