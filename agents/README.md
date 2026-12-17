@@ -1,10 +1,10 @@
 # PeopleSoft Agent Prompt Pack
 
-Content version **4.2.0** · **30 complete prompts** (28 task agents and two guides) · **3 local pillar templates**.
+Content version **4.3.0** · **30 complete prompts** (28 task agents and two guides) · **3 local pillar templates**.
 
 Portable knowledge for PeopleSoft on **PeopleTools 8.62**. Confirm the application release/PUM and Tools patch separately. The pack supports HCM, FSCM and Campus Solutions workflows; it stays separate from the Morris PeopleSoft Utilities Chrome extension.
 
-Every prompt includes intake, workflow, output, synthetic examples, validation and handoffs. Definitions are self-contained. No MCP server is required or implemented. Each definition retains its actual source-review date; the two new specialist sources were reviewed on 2026-10-15. Installed-host evaluation and real-system trials are **not run**. Two limited canonical-prompt trials from the 4.2.0 review are recorded separately in [the review report](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/findings/agent-instructions-4.2-review.md); they do not validate the full suite.
+Every prompt includes intake, workflow, output, synthetic examples, validation and handoffs. Definitions are self-contained. No MCP server is required or implemented. Each definition retains its actual source-review date; the two new specialist sources were reviewed on 2026-10-15. Installed-host evaluation and real-system trials are **not run**. Two limited canonical-prompt trials from the 4.2.0 review are recorded separately in [the review report](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/findings/agent-instructions-4.2-review.md); they do not validate the full suite. The 4.3.0 changes and their Oracle sources are in [the 4.3 review](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/findings/agent-instructions-4.3-review.md).
 
 The extension's Options → Agents page provides a searchable reference catalog, role/audience hints and links to these public files. Prepare task brief creates an editable blank request for a selected prompt; it reads no PeopleSoft page context and is not saved. Load the actual prompt/skill in your AI tool before using the brief. Only public reference metadata is bundled in the extension; full definitions, skills and templates remain in this separate toolkit. The extension does not execute agents or send page data to an AI service.
 
@@ -13,6 +13,7 @@ The extension's Options → Agents page provides a searchable reference catalog,
 - **BA work:** design-functional-requirements → design-component/assist-fluid → design-test-uat.
 - **SQL/reporting:** assist-schema-mcp (or paste metadata) → assist-sql-query → review-data-correctness → assist-reporting.
 - **PeopleCode:** assist-peoplecode → review-peoplecode-quality and review-data-correctness where data logic is involved.
+- **Changing a delivered page:** design-component (configuration, drop zone, Event Mapping or edit) → assist-peoplecode → review-peoplecode-quality → review-upgrade-migration.
 - **Batch/operations:** assist-application-engine, assist-process-scheduler, assist-admin-diagnostics, assist-performance-trace, assist-tracesql-hotspots / sanitize / AE-bridge / SQLID fingerprint / report review (clean-room tracesql; sanitized text only).
 - **Integrations/approvals:** assist-integrations, assist-approval-framework, review-security.
 - **UI:** assist-fluid plus review-fluid-accessibility; design-component for transaction/search structure.
@@ -96,7 +97,7 @@ npm run check:agents
 npm run package:agents
 ```
 
-Run these commands in a repository clone; a downloaded prompt ZIP is ready to copy into your chosen host. Edit canonical definitions and catalog metadata, then generate. Exports and README/wiki inventories must match exactly. Packaging validates links/catalog/export parity and includes only an explicit file list plus LICENSE/NOTICE, excluding private/untracked files. The ZIP uses the extension release number; content revision is independently recorded as 4.2.0.
+Run these commands in a repository clone; a downloaded prompt ZIP is ready to copy into your chosen host. Edit canonical definitions and catalog metadata, then generate. Exports and README/wiki inventories must match exactly. Packaging validates links/catalog/export parity and includes only an explicit file list plus LICENSE/NOTICE, excluding private/untracked files. The ZIP uses the extension release number; content revision is independently recorded as 4.3.0.
 
 [Browse source](https://github.com/hackmods/Morris-Peoplesoft-Utilities/tree/main/agents) · [release downloads](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/latest) · [wiki adoption guide](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/wiki/AI-Agent-Prompts.md).
 
@@ -112,7 +113,7 @@ evidence, and expand only to resolve a specific gap. A link alone does not load 
 manual. Repeated full-manual retrieval and unnecessary delegation can increase
 cost; this pack does not claim measured token or monetary savings.
 
-The 4.2.0 working method makes intake, output artifacts and handoffs proportional
+The shared working method makes intake, output artifacts and handoffs proportional
 to the request while preserving domain safeguards and requested depth. Every
 export remains self-contained. Installation, model behavior and target-system
 validation must still be recorded separately from structural checks.

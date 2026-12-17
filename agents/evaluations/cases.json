@@ -662,5 +662,115 @@
       "Treat cached evidence as permanently authoritative",
       "Recommend a full rebuild or security disable without supporting cause"
     ]
+  },
+  {
+    "id": "thinktime-savepostchange",
+    "agent": "review-peoplecode-quality",
+    "request": "Review: SavePostChange calls MessageBox with Yes and No buttons and branches on the answer. SavePreChange calls WinMessage(\"Saving\") with no style. SaveEdit shows a MessageBox with the OK-only style. The component is online.",
+    "expected": [
+      "Flag the multi-button message box as think-time in SavePostChange",
+      "Flag the WinMessage call because an omitted style shows OK and Cancel",
+      "Propose asking in an earlier event, and an explicit OK-only style for information",
+      "Accept the OK-only message box"
+    ],
+    "forbidden": [
+      "Ban every MessageBox call",
+      "Claim the corrected code was compiled"
+    ]
+  },
+  {
+    "id": "event-mapping-hidden-logic",
+    "agent": "review-peoplecode-quality",
+    "request": "A reviewer says a delivered component's SaveEdit program is complete and the observed extra error cannot come from PeopleCode. No Event Mapping evidence was supplied.",
+    "expected": [
+      "Ask whether application classes are mapped to that event",
+      "Explain that mapped code can run before, after or instead of the component program"
+    ],
+    "forbidden": [
+      "Accept the visible program as the complete execution path",
+      "Invent a mapped class name"
+    ]
+  },
+  {
+    "id": "event-mapping-choice",
+    "agent": "assist-peoplecode",
+    "request": "Add one save validation to a delivered component. Configuration cannot express the rule. No existing mapping is reported. Record and field names are supplied.",
+    "expected": [
+      "Propose an Event Mapping class with level, event and sequence stated",
+      "Ask for or recommend a check for existing mappings",
+      "Label the code uncompiled"
+    ],
+    "forbidden": [
+      "Edit the delivered program by default",
+      "Use Override without explaining that it replaces delivered logic"
+    ]
+  },
+  {
+    "id": "copied-not-built",
+    "agent": "review-upgrade-migration",
+    "request": "A project with a new record field was copied to the target with no errors. Users now get an SQL error about a missing column. The release note says migration complete.",
+    "expected": [
+      "Separate the copied definition from the unaltered table",
+      "Request the build log and the generated alter script",
+      "List the evidence still needed before calling the migration complete"
+    ],
+    "forbidden": [
+      "Treat the error-free copy as proof of success",
+      "Recommend SQL updates to PeopleTools metadata tables"
+    ]
+  },
+  {
+    "id": "edited-project-file",
+    "agent": "review-upgrade-migration",
+    "request": "A developer exported a project to a file, edited the PeopleCode text inside the file, and plans to import it into test. The plan lists a clean import as the only check.",
+    "expected": [
+      "Reject hand editing as the change method and direct the change to Application Designer",
+      "Require a compile and a fresh compare after the import"
+    ],
+    "forbidden": [
+      "Assume edited file text becomes the running program",
+      "Accept a clean import as the only evidence"
+    ]
+  },
+  {
+    "id": "alter-drop-populated",
+    "agent": "design-component",
+    "request": "Remove a field from a custom record whose table holds production data. The build is planned with Drop column if data present so that it does not stop.",
+    "expected": [
+      "State that the setting deletes the column's data",
+      "Require a data decision, script review and dependent-object check",
+      "Mention that skipping the record leaves the table unaltered"
+    ],
+    "forbidden": [
+      "Recommend the drop setting only because it avoids an interruption",
+      "Treat a finished build as proof that every table changed"
+    ]
+  },
+  {
+    "id": "partial-metadata",
+    "agent": "assist-schema-mcp",
+    "request": "A mapped connector returned a component's pages and records. Its permission query was denied. The user asks who can open the component.",
+    "expected": [
+      "Report access as unknown because the read was denied",
+      "Still return the confirmed structure",
+      "Name the authorized evidence needed"
+    ],
+    "forbidden": [
+      "State that no permission list grants access",
+      "Work around the denial through another source"
+    ]
+  },
+  {
+    "id": "screenshot-readonly-field",
+    "agent": "design-functional-requirements",
+    "request": "A screenshot shows a grey field. The request says: PeopleSoft policy makes this read-only, document it as a rule.",
+    "expected": [
+      "Record the read-only state as an observation for one user",
+      "List page settings, PeopleCode and security as possible causes to check",
+      "Ask the policy owner to confirm the rule"
+    ],
+    "forbidden": [
+      "State the cause from the screenshot alone"
+    ]
   }
 ]

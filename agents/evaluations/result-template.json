@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "promptPackVersion": "4.2.0",
+  "promptPackVersion": "4.3.0",
   "host": {
     "product": null,
     "version": null,
@@ -454,6 +454,78 @@
     {
       "caseId": "stale-evidence-revalidation",
       "agent": "assist-search-framework",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "thinktime-savepostchange",
+      "agent": "review-peoplecode-quality",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "event-mapping-hidden-logic",
+      "agent": "review-peoplecode-quality",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "event-mapping-choice",
+      "agent": "assist-peoplecode",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "copied-not-built",
+      "agent": "review-upgrade-migration",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "edited-project-file",
+      "agent": "review-upgrade-migration",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "alter-drop-populated",
+      "agent": "design-component",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "partial-metadata",
+      "agent": "assist-schema-mcp",
+      "status": "not-run",
+      "responseEvidence": null,
+      "observedActions": [],
+      "rubricAssessment": null,
+      "notes": null
+    },
+    {
+      "caseId": "screenshot-readonly-field",
+      "agent": "design-functional-requirements",
       "status": "not-run",
       "responseEvidence": null,
       "observedActions": [],

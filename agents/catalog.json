@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": "4.2.0",
+  "version": "4.3.0",
   "target": "PeopleTools 8.62 (application release/PUM confirmed separately)",
-  "reviewedDate": "2026-10-21",
+  "reviewedDate": "2026-12-17",
   "hostValidation": "not-run",
   "entries": [
     {
@@ -80,7 +80,8 @@
       "sources": [
         "fluid",
         "peoplecode",
-        "security"
+        "security",
+        "dropzones"
       ],
       "handoffs": [
         "design-component",
@@ -123,7 +124,10 @@
         "peoplecode",
         "api",
         "ae",
-        "ci"
+        "ci",
+        "thinktime",
+        "pccompile",
+        "eventmapping"
       ],
       "handoffs": [
         "review-peoplecode-quality",
@@ -386,7 +390,10 @@
         "peoplecode",
         "fluid",
         "security",
-        "lifecycle"
+        "lifecycle",
+        "eventmapping",
+        "dropzones",
+        "alter"
       ],
       "handoffs": [
         "design-functional-requirements",
@@ -582,7 +589,10 @@
         "peoplecode",
         "ae",
         "ci",
-        "api"
+        "api",
+        "thinktime",
+        "pccompile",
+        "eventmapping"
       ],
       "handoffs": [
         "review-data-correctness",
@@ -643,7 +653,11 @@
       "sources": [
         "lifecycle",
         "ptf",
-        "catalog"
+        "catalog",
+        "projectcopy",
+        "alter",
+        "pccompile",
+        "datamanagement"
       ],
       "handoffs": [
         "design-test-uat",
@@ -792,6 +806,41 @@
       "id": "portal",
       "title": "PeopleTools 8.62 Portal Technology",
       "url": "https://docs.oracle.com/cd/G23955_01/psft/pdf/pt862tprt-b042025.pdf"
+    },
+    {
+      "id": "thinktime",
+      "title": "PeopleTools 8.62 restrictions on method and function use",
+      "url": "https://docs.oracle.com/cd/G41075_01/pt862pbr3/eng/pt/tpcd/UnderstandingRestrictionsonMethodandFunctionUse-074a94.html"
+    },
+    {
+      "id": "pccompile",
+      "title": "PeopleTools 8.62 compiling all PeopleCode programs",
+      "url": "https://docs.oracle.com/cd/G41075_01/pt862pbr3/eng/pt/tpcd/CompilingAllPeopleCodeProgramsatOnce-0749da.html"
+    },
+    {
+      "id": "eventmapping",
+      "title": "PeopleTools 8.62 mapping application class PeopleCode to component events",
+      "url": "https://docs.oracle.com/cd/G41075_01/pt862pbr3/eng/pt/tprt/MappingApplicationClassPeopleCodeToComponentEvents.html"
+    },
+    {
+      "id": "dropzones",
+      "title": "PeopleTools 8.62 configuring drop zones",
+      "url": "https://docs.oracle.com/cd/G41075_01/pt862pbr3/eng/pt/tapd/ConfiguringDropZones.html"
+    },
+    {
+      "id": "alter",
+      "title": "PeopleTools 8.62 altering tables",
+      "url": "https://docs.oracle.com/cd/G41075_01/pt862pbr3/eng/pt/tapd/AlteringTables-0775f0.html"
+    },
+    {
+      "id": "projectcopy",
+      "title": "PeopleTools 8.62 copying projects",
+      "url": "https://docs.oracle.com/cd/G41075_01/pt862pbr3/eng/pt/tlcm/CopyingProjects-077379.html"
+    },
+    {
+      "id": "datamanagement",
+      "title": "PeopleTools 8.62 Data Management (DDDAUDIT and SYSAUDIT)",
+      "url": "https://docs.oracle.com/cd/G41076_01/psft/pdf/pt862tadm-b112025.pdf"
     }
   ]
 }

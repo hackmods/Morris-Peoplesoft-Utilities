@@ -14,6 +14,8 @@ Use one prompt/skill and attach only the artifacts it needs. Examples establish 
 | Fluid | assist-fluid | Diagnose clipping on Classic content inside a Fluid navigation collection; owning frame and layout supplied. |
 | Accessibility | review-fluid-accessibility | Review modal focus after typed input/cancel/error; rendered evidence and keyboard results attached. |
 | Upgrade | review-upgrade-migration | Assess these compare differences and missing configuration dependencies; target release and inventory supplied. |
+| Migration proof | review-upgrade-migration | The project copy reported no errors; tell me what evidence is still missing. Copy result and build log attached. |
+| Delivered page change | design-component | Add one field and one save check to a delivered page; compare drop zone, Event Mapping and direct edit. Definitions attached. |
 | Local skill | guide-specialist-trainer | Build a private CS enrollment specialist using current definitions and owner policy; mark missing facts unknown. |
 
 See [evaluation cases](../evaluations/cases.json) for expected behavior and false-positive boundaries. A request does not authorize changing a live system.

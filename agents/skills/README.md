@@ -20,7 +20,7 @@ evidence, and expand only to resolve a specific gap. A link alone does not load 
 manual. Repeated full-manual retrieval and unnecessary delegation can increase
 cost; this pack does not claim measured token or monetary savings.
 
-The 4.2.0 working method makes intake, output artifacts and handoffs proportional
+The shared working method makes intake, output artifacts and handoffs proportional
 to the request while preserving domain safeguards and requested depth. Every
 export remains self-contained. Installation, model behavior and target-system
 validation must still be recorded separately from structural checks.

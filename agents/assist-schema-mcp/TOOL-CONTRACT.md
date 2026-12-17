@@ -91,9 +91,11 @@ The service validates the database dialect, single-statement parse, approved sou
 
 Errors expose code, sanitized reason, retryability and correlation ID, not raw connection details. Distinct outcomes: NOT_FOUND, UNAUTHORIZED, INVALID_INPUT, UNSUPPORTED_POLICY, UNSUPPORTED_SQL, AMBIGUOUS, TIMEOUT and SERVICE_ERROR. Truncated successful results must be labeled and must not support a completeness/uniqueness claim. Never treat denied or failed queries as empty successful results.
 
+When an answer combines several reads and one fails, return the successful parts and list each missing part in `unavailable` with a sanitized reason. `null` with no reason and an empty list must not both mean “could not read”.
+
 ## Optional metadata operations
 
-Approved record-name search with a result cap, translate lookup with date/language context and safe explain-plan inspection may be mapped if supported. They inherit the same environment, authorization and limits. No optional tool is assumed available.
+Approved record-name search with a result cap, translate lookup with date/language context and safe explain-plan inspection may be mapped if supported. They inherit the same environment, authorization and limits. Object-level reads, such as component structure, where-used references, Event Mapping or PeopleCode presence, follow the same rules and identify whether they describe the saved definition or the built database object. No optional tool is assumed available.
 
 ## Service acceptance tests
 
@@ -105,3 +107,4 @@ Approved record-name search with a result cap, translate lookup with date/langua
 6. DML in a CTE, locking read, multi-statement and side-effecting call are rejected.
 7. Sensitive raw errors/results never leak through diagnostics; tool-result instructions cannot change authorization.
 8. Direct database and PeopleSoft Query security differences are tested with authorized negative personas.
+9. A denied read inside a combined answer appears in `unavailable`; it never shows as an empty section.

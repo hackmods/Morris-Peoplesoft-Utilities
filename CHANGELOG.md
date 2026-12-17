@@ -1,5 +1,11 @@
 # Changelog
 
+## Prompt pack 4.3.0 — 2026-12-17
+
+- Add guidance on extending delivered components (configuration, drop zones, Event Mapping), think-time restrictions, and the separate evidence needed for project copy, table build and compile.
+- Add two shared rules to every prompt: no SQL writes to PeopleTools metadata tables, and no treating failed reads or error-free steps as proof.
+- Add eight behavioral rubrics (58 total, not run) and Oracle 8.62 source links; regenerate all host exports.
+
 ## [1.0.38] — 2026-11-04
 
 - Simplify the shared toolbar around Find page, Find field and More, with grouped specialist tools and accessible keyboard navigation.
