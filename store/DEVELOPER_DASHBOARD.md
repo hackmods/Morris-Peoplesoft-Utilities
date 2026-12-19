@@ -8,13 +8,12 @@ On current `main` (or your release tag):
 
 ```bash
 npm ci
-npm run generate:icons
 npm run release:check
 ```
 
 Run `npm run test:e2e` separately, then upload **`morris-peoplesoft-utilities-chrome-v<version>.zip`** from the repo root (not `dist/` unpacked). The Firefox ZIP is for Mozilla review/signing; see [browser distribution](../docs/browser-support.md).
 
-Or download the same artifact from the latest [GitHub Release](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases).
+Use the existing [Chrome Web Store item](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe). Record the hash of the exact ZIP uploaded, as separate builds can produce different ZIPs.
 
 ## 2. Listing text
 
@@ -23,7 +22,7 @@ Or download the same artifact from the latest [GitHub Release](https://github.co
 | **Name** | Morris PeopleSoft Utilities |
 | **Short description** | `store/listing.md` → Short description |
 | **Detailed description** | `store/listing.md` → Detailed description |
-| **Category** | Productivity |
+| **Category** | Productivity → Tools |
 | **Language** | English |
 
 **Homepage:** https://github.com/hackmods/Morris-Peoplesoft-Utilities  
@@ -49,13 +48,7 @@ From `store/assets/`:
 
 Suggested captions: `store/screenshot-captions.md`.
 
-Replace mock screenshots before publish:
-
-```bash
-# copy PNGs into store/incoming/ (see store/incoming/README.md)
-npm run import:store-screenshots
-npm run audit:store
-```
+Retain the [reviewed Options captures](assets/README.md) unless replacing them with newly reviewed artwork.
 
 ## 5. Distribution
 
@@ -69,7 +62,7 @@ npm run audit:store
 2. Confirm version matches `package.json` / manifest inside the zip.  
 3. Submit for review.  
 
-After approval, update the README Store badge and `wiki/Chrome-Web-Store.md` with the live listing URL.
+After approval, verify the public version and update [release status](../docs/release-readiness.md).
 
 Checklist: [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md)  
 Readiness summary: [`docs/release-readiness.md`](../docs/release-readiness.md)

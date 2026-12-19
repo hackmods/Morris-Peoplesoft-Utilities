@@ -1,8 +1,10 @@
 # Morris PeopleSoft Utilities Wiki
 
-Welcome! MPU is a Chrome extension for PeopleSoft Classic and Fluid, maintained by [hackmods](https://github.com/hackmods).
+Morris PeopleSoft Utilities helps business analysts and technical staff work with PeopleSoft Classic and Fluid. Maintained by [hackmods](https://github.com/hackmods).
 
-**Latest release:** [v1.0.25](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/tag/v1.0.25) — PeopleSoft AI agent prompt pack (v3) + agents zip on Releases; Field Entry / bar placement from 1.0.24.
+**Install** from the [Chrome and Firefox stores](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/).
+
+[Latest GitHub release](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/latest) · [Changelog](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/CHANGELOG.md) · [Store versions](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/release-readiness.md)
 
 ## Quick links
 

@@ -2,6 +2,8 @@
 
 MPU maintains **Chrome 116+ and Firefox desktop 140+ (including ESR 140)** from one source tree, one settings schema, and one `package.json` version. New features, fixes, migrations, access checks, and accessibility work must be implemented and tested for **both browsers in the same change**. Browser-specific behavior belongs in `src/platform/browser.ts`; manifest differences belong in `scripts/extension-manifest.ts`.
 
+Install MPU from the [Chrome Web Store](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/). For each browser, use its store listing to check the current approved version. See [release status](release-readiness.md).
+
 ## Build and package
 
 Use Node 22 or newer and `npm ci` with the checked-in lockfile.
@@ -21,7 +23,7 @@ Chrome builds clear `dist/`, including a previous nested Firefox build. Run `npm
 
 `npm run audit:browsers` requires both outputs, compares each manifest with the shared definition/version, checks required entry points, and compares the shared runtime asset inventory and bytes. Source maps can differ because output paths differ. Features must not be conditional on browser build modes.
 
-## Local installation
+## Local installation for development
 
 Chrome: open `chrome://extensions`, enable Developer mode, and load `dist/` unpacked.
 
@@ -60,9 +62,9 @@ Version 1.0.33 passed `npm run release:check` (368 tests; 87.16% line coverage w
 
 The package command produces an **unsigned upload/review ZIP**, not an installable signed XPI. Mozilla signing and store publication are explicit separate tasks; this workflow does not upload or publish anything.
 
-1. Keep `browser_specific_settings.gecko.id` stable (`morris-peoplesoft-utilities@hackmods`) for updates. Change it only before first publication and deliberately update tests/documentation.
+1. Keep `browser_specific_settings.gecko.id` stable (`morris-peoplesoft-utilities@hackmods`) for updates. It identifies the existing listing.
 2. Run `npm run release:check` and `npm run test:e2e`; retain both reports and real-system verification status.
-3. Submit the Firefox ZIP to Mozilla Add-ons (listed) or Mozilla's signing flow (unlisted/self-distributed). Normal release/beta Firefox installations require Mozilla signing.
+3. Submit the Firefox ZIP to the existing [listed add-on](https://addons.mozilla.org/en-US/developers/addon/morris-peoplesoft-utilities/versions). Normal release/beta Firefox installations require Mozilla signing.
 4. Supply the matching source/tag, `package-lock.json`, and reproducible build instructions (`npm ci`, `npm run build:firefox`, output `dist/firefox/`) when Mozilla requests source for the bundled/minified code. Do not substitute the separate agent prompt toolkit for extension source.
 5. Reuse accurate privacy disclosures and reviewed artwork only where they meet Mozilla's listing requirements. Keep browser-specific screenshots and provenance explicit; never label synthetic captures as real PeopleTools verification.
 6. The Firefox manifest declares `data_collection_permissions.required: ["none"]` for MPU's local-only design and no developer telemetry. Reassess the declaration and privacy policy before adding any transmission. User-requested same-origin PeopleSoft actions still operate against the user's PeopleSoft session.

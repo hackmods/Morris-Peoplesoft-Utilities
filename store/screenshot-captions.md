@@ -1,11 +1,11 @@
 # Screenshot captions (Chrome Web Store)
 
-Optional short captions when uploading listing images (≤ few words each).
+The filenames predate the [reviewed Options captures](assets/README.md).
 
 | File | Suggested caption |
 |------|-------------------|
-| `01-utilities-bar.png` | MPU utilities bar on Classic PeopleSoft |
-| `02-favorites.png` | Shortcuts and Favorites quick-jump |
-| `03-page-info.png` | Page Information without CTRL+J |
-| `04-field-inspector.png` | Field Inspector — RECORD.FIELD on the page |
-| `05-options.png` | Options — local settings, no telemetry |
+| `01-utilities-bar.png` | Choose which features to enable |
+| `02-favorites.png` | Manage favorites |
+| `03-page-info.png` | Configure tracing |
+| `04-field-inspector.png` | Browse agent references |
+| `05-options.png` | Limit activation by host |

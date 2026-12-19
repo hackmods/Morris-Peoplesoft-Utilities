@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.39] — 2026-12-19
+
+- Restore direct toolbar access to common actions. Shortcut groups expand inside the scrollable panel by click or keyboard and stay open as the pointer moves.
+- Show the copy format selector as soon as a field is locked in Field Inspector.
+- Refresh the bundled catalog for prompt pack 4.3.0. Full prompts remain a separate download.
+- Link both published editions in the install guides. See the [store status](docs/release-readiness.md) for version availability.
+
 ## Prompt pack 4.3.0 — 2026-12-17
 
 - Add guidance on extending delivered components (configuration, drop zones, Event Mapping), think-time restrictions, and the separate evidence needed for project copy, table build and compile.

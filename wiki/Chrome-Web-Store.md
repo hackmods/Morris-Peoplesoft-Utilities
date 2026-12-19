@@ -1,11 +1,8 @@
-# Chrome Web Store
+# Chrome and Firefox stores
 
-MPU is built for official Chrome Web Store distribution.
+- [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe)
+- [Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/)
 
-- **Upload guide:** [`store/DEVELOPER_DASHBOARD.md`](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/store/DEVELOPER_DASHBOARD.md)
-- Listing copy & assets: repository `store/`
-- Submission checklist: `store/SUBMISSION_CHECKLIST.md`
-- Release readiness: `docs/release-readiness.md`
-- Build upload zip: `npm run prep:store` or latest GitHub Release (`v1.0.26+`)
+Both editions use the same source and settings format. Each store reviews updates independently. The [release record](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/release-readiness.md) distinguishes submissions from published versions.
 
-After publication, this page should link the live Store URL.
+See [Install](Install) for browser requirements and [the publishing guide](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/store/PUBLISH.md) for maintainer instructions.

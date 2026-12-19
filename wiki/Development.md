@@ -2,16 +2,11 @@
 
 ```bash
 npm ci
-npm run generate:icons
-npm run generate:store-assets
-npm run lint
-npm run test:unit
-npm run audit
-npm run build
-npm run package
+npm run release:check
+npm run test:e2e
 ```
 
-CI runs on pull requests and `main`. Tag `v*` to publish a Release zip.
+CI runs on pull requests and `main`. Version tags publish Chrome, unsigned Firefox and agent toolkit ZIPs to GitHub after testing. See [store updates](Chrome-Web-Store) for the separate submission steps.
 
 ## Roadmap / agent knowledge
 
