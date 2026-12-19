@@ -1,6 +1,8 @@
 # Shared 1.0.38 store submission — 2026-11-04
 
-**Submitted to both stores; approval/publication remains pending.** Both
+**Publication confirmed on 2026-12-19.** The [Chrome Web Store](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/) both displayed 1.0.38. The original submission evidence follows.
+
+**At submission on 2026-11-04** Both
 dashboards still list 1.0.37 as the published version at this checkpoint.
 Version 1.0.38 includes the toolbar, field-inspector and recent-visit fixes
 merged in PR #45 after the previously approved 1.0.37 build.

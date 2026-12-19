@@ -37,8 +37,10 @@ jobs:
           body: |
             ## Morris PeopleSoft Utilities
 
-            Chrome and Firefox builds share one version and runtime. The Firefox ZIP is unsigned and requires Mozilla signing for normal installation.
-            See `docs/browser-support.md`, `store/SUBMISSION_CHECKLIST.md`, and `CHANGELOG.md`.
+            Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/). Each store reviews updates independently.
+
+            The Chrome and Firefox developer ZIPs share one version and runtime. The Firefox ZIP is unsigned.
+            See the [changelog](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/${{ github.ref_name }}/CHANGELOG.md) and [store status](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/release-readiness.md).
 
             ## PeopleSoft agent prompt pack (side toolkit)
 

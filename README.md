@@ -2,7 +2,8 @@
 
 [![CI](https://github.com/hackmods/Morris-Peoplesoft-Utilities/actions/workflows/ci.yml/badge.svg)](https://github.com/hackmods/Morris-Peoplesoft-Utilities/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-coming%20soon-lightgrey)](https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/store/SUBMISSION_CHECKLIST.md)
+[![Install from the Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-1967D2)](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe)
+[![Install from Firefox Add-ons](https://img.shields.io/badge/Firefox%20Add--ons-Install-6B36B7)](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/)
 
 **Morris PeopleSoft Utilities (MPU)** is a Manifest V3 extension for Chrome and Firefox that helps college business analysts and technical staff work faster in PeopleSoft **Classic** and **Fluid**—with privacy-first defaults and AODA-oriented accessibility.
 
@@ -10,7 +11,7 @@ Maintained by **[hackmods](https://github.com/hackmods)** (Ryan Morris).
 
 ## Why MPU?
 
-Classic PS Utilities improved PeopleSoft usability but aged out of Chrome Web Store and Fluid expectations. MPU is a greenfield TypeScript rewrite aimed at an **official Chrome Web Store** listing: equal feature access for BA and technical users, no credential storage, no telemetry, and documented compliance controls (including an opt-in host allowlist).
+MPU brings the everyday tools of PS Utilities to Classic and Fluid in both browsers. Find a saved page, identify a field, compare environments or review a trace without leaving your workflow. You can limit activation to specific hosts. MPU stores no credentials and sends no telemetry.
 
 ## Features
 
@@ -29,22 +30,19 @@ For the customization upgrade watch workflow, see the [Upgrade watch walkthrough
 
 ## Install
 
-### Chrome Web Store (recommended)
+| Browser | Install Morris PeopleSoft Utilities |
+|---|---|
+| Chrome 116+ | [Add to Chrome](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe) |
+| Firefox desktop 140+ | [Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/) |
 
-Store listing is in progress. When you are ready to submit:
+Open your organization's PeopleSoft site, then use the extension icon to choose features. Each browser manages updates independently and keeps its own settings.
 
-- [`store/PUBLISH.md`](store/PUBLISH.md) — **start here** (publish checklist)
-- [`store/DEVELOPER_DASHBOARD.md`](store/DEVELOPER_DASHBOARD.md) — step-by-step upload guide
-- [`docs/release-readiness.md`](docs/release-readiness.md) — blocking vs nice-to-have
-- [`store/SUBMISSION_CHECKLIST.md`](store/SUBMISSION_CHECKLIST.md) — dashboard checklist
-
-When published, this section will link the Store URL.
+**In 1.0.39** you can open common tools directly from the bar. Use **Find page** to expand shortcut groups by click or keyboard, and **Find field** to search the current page. Lock a field in Inspector to choose its copy format. See [changes by version](CHANGELOG.md) and [store release status](docs/release-readiness.md).
 
 ### Load unpacked (developers)
 
 ```bash
 npm ci
-npm run generate:icons
 npm run build
 ```
 
@@ -52,7 +50,7 @@ npm run build
 2. Enable **Developer mode**
 3. **Load unpacked** → select the `dist/` folder
 
-Or download the latest zip from [GitHub Releases](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases).
+Or download and extract the Chrome ZIP from [GitHub Releases](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases).
 
 ### Firefox (development / review)
 
@@ -70,13 +68,11 @@ MPU targets **WCAG 2.1 Level AA** for extension UI and the injected utilities ba
 
 ## Screenshots
 
-Listing images (1280×800) live under [`store/assets/screenshots/`](store/assets/screenshots/). Import live PeopleSoft captures with [`store/incoming/`](store/incoming/README.md) and `npm run import:store-screenshots`.
+These [reviewed captures](store/assets/README.md) show extension Options in Chromium.
 
-| Utilities bar | Field Inspector | Options |
+| Features | Agents | Host allowlist |
 |:---:|:---:|:---:|
-| ![MPU utilities bar](store/assets/screenshots/01-utilities-bar.png) | ![Field Inspector](store/assets/screenshots/04-field-inspector.png) | ![Options Features](store/assets/screenshots/05-options.png) |
-
-Replace mocks with your Classic/Fluid captures before the public Store listing (`npm run audit:store` warns while mocks remain).
+| ![Feature settings](store/assets/screenshots/01-utilities-bar.png) | ![Agent library](store/assets/screenshots/04-field-inspector.png) | ![Host allowlist](store/assets/screenshots/05-options.png) |
 
 ## Testing
 
@@ -108,21 +104,15 @@ Manual PeopleSoft parity: [`docs/testing/manual-parity-checklist.md`](docs/testi
 
 ```bash
 npm ci
-npm run generate:icons
-npm run generate:store-assets
-npm run lint
-npm run test:coverage
-npm run audit
-npm run build
-npm run import:store-screenshots  # live CWS screenshots from store/incoming/
-npm run prep:store                # audit + extension zip for dashboard upload
+npm run release:check
+npm run test:e2e
 ```
 
 See the [wiki sources](wiki/Home.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## PeopleSoft agent prompt pack
 
-Full prompts, skills and templates are distributed separately from the extension. The toolbar's Agents button and popup open a searchable side-panel library, also available under Options → Agents. Audience filters and task shortcuts help find a specialist; favorites, six recent references and the welcome dismissal stay on this device. MPU does not run agents or send page data to AI services.
+Full prompts, skills and templates are distributed separately from the extension. The toolbar's **More → Agents** action and popup open a searchable side-panel library, also available under Options → Agents. Audience filters and task shortcuts help find a specialist; favorites, six recent references and the welcome dismissal stay on this device. MPU does not run agents or send page data to AI services.
 
 - **Browse:** [`agents/`](https://github.com/hackmods/Morris-Peoplesoft-Utilities/tree/main/agents) · guide [`agents/README.md`](agents/README.md) · wiki [AI agent prompts](wiki/AI-Agent-Prompts.md)
 - **Download:** each GitHub Release attaches `morris-peoplesoft-agents-v*.zip` (or run `npm run package:agents`)
@@ -133,7 +123,7 @@ Content v4.3.0 targets PeopleTools 8.62 (confirm application release and PUM ima
 
 Tagged versions (`v*`) attach separate Chrome and Firefox ZIPs **and** the agents prompt ZIP via GitHub Actions after both browser suites pass. The Firefox ZIP is unsigned; Mozilla signing is required for normal installation. See [browser distribution and parity policy](docs/browser-support.md).
 
-Latest: tag **`v1.0.26`** after merge, or run `npm run prep:store` for a local upload zip. Previous: [v1.0.25](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/tag/v1.0.25).
+[Latest GitHub release](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/latest) · [Store update guide](store/PUBLISH.md) · [Submission checklist](store/SUBMISSION_CHECKLIST.md)
 
 ## Credits
 

@@ -40,7 +40,7 @@
 
 ## AI agent prompts (side toolkit)
 
-Not in the Chrome extension — use while coding in Cursor / VS Copilot / Claude:
+Use the separate toolkit while coding in Cursor, VS Copilot or Claude.
 
 - Browse: [`agents/`](https://github.com/hackmods/Morris-Peoplesoft-Utilities/tree/main/agents) · wiki [AI agent prompts](AI-Agent-Prompts)
 - Download: `morris-peoplesoft-agents-v*.zip` from [GitHub Releases](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/latest)

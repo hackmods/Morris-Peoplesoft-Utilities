@@ -1,54 +1,22 @@
-# Publish Morris PeopleSoft Utilities to the Chrome Web Store
+# Update Morris PeopleSoft Utilities in both stores
 
-One-page checklist for the current release. [Firefox review/signing and browser parity](../docs/browser-support.md) are documented separately.
+The [Chrome Web Store](https://chromewebstore.google.com/detail/icgaljglcaoikfgjhjbbccmdiekhnphe) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/morris-peoplesoft-utilities/) have existing public listings. Update those items so installed copies receive the new version.
 
-## Before you open the dashboard
+## Prepare a shared version
 
-1. **Optional — pixel-perfect screenshots**  
-   If you have your own PNGs, put them in [`store/incoming/`](incoming/README.md) and run `npm run import:store-screenshots`, then commit.  
-   Otherwise use the committed assets under `store/assets/screenshots/` (01, 04, 05 = Roles/Options; 02, 03 = Favorites/Page Info mocks).
+1. Bump `package.json` and the root entries of `package-lock.json` together. Update [CHANGELOG.md](../CHANGELOG.md).
+2. From the merged release commit, run `npm ci`, `npm run release:check` and `npm run test:e2e`. Check [browser parity](../docs/browser-support.md) and the [submission checklist](SUBMISSION_CHECKLIST.md).
+3. Archive the matching tracked build inputs for Mozilla. Retain the commit, filenames, sizes and SHA-256 hashes of the actual uploads. Keep existing submissions intact.
+4. Check the [privacy policy](../docs/privacy.md) and [reviewed artwork](assets/README.md). Preserve approved assets when no listing changes are needed.
 
-2. **Get the extension zip** (pick one):
-   - **GitHub Release:** [Releases](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases) → current tag → download `morris-peoplesoft-utilities-chrome-v<version>.zip` (older releases used browser-neutral names)
-   - **Local:**  
-     ```bash
-     npm ci
-     npm run generate:icons
-     npm run prep:store
-     ```
-     Run `npm run test:e2e` separately, then upload `morris-peoplesoft-utilities-chrome-v<version>.zip` from the repo root. The other browser package is the unsigned Firefox upload/review ZIP.
+## Chrome
 
-3. **Sanity check**
-   ```bash
-   npm run audit:store
-   ```
-   Fix any **errors**; **warnings** on screenshots 02/03 are OK if you are fine shipping those two mocks for now.
+Open the [developer dashboard](https://chrome.google.com/webstore/devconsole) and select item `icgaljglcaoikfgjhjbbccmdiekhnphe`. Upload the Chrome ZIP under Package. Verify the version and disclosures, then submit for review. See the [dashboard guide](DEVELOPER_DASHBOARD.md).
 
-## Chrome Web Store Developer Dashboard
+## Firefox
 
-1. [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) → **New item** (or your existing draft).
-2. **Upload** the zip from step 2. Wait for package validation.
-3. **Store listing** — paste from [`listing.md`](listing.md) (short + detailed description). Category: **Productivity**. Language: **English**.
-4. **Privacy**
-   - Policy URL: `https://github.com/hackmods/Morris-Peoplesoft-Utilities/blob/main/docs/privacy.md`
-   - Questionnaire: [`privacy-practices.md`](privacy-practices.md)
-5. **Graphics** — from [`assets/`](assets/):
-   - Icon 128×128: `store-icon-128.png`
-   - Small promo 440×280: `promo-small-440x280.png`
-   - Marquee (optional): `promo-marquee-1400x560.png`
-   - Screenshots 1280×800: `screenshots/01` … `05` (captions in [`screenshot-captions.md`](screenshot-captions.md))
-6. **Distribution** — Public; regions per your policy; not mature content.
-7. **Submit for review** (first submission may require developer account fee + identity verification).
+Open [Manage versions](https://addons.mozilla.org/en-US/developers/addon/morris-peoplesoft-utilities/versions) and upload the Firefox ZIP as a new listed desktop version. Supply the matching source archive, build instructions and version-specific reviewer notes. Review validation findings and verify the source attachment after submission. The separate agent toolkit ZIP is a different product.
 
-## After Google approves
+## Record outcomes
 
-1. Copy the public Store listing URL.
-2. Update [README.md](../README.md) Chrome Web Store badge/link.
-3. Update [wiki/Chrome-Web-Store.md](../wiki/Chrome-Web-Store.md) with the live URL.
-4. Optional: GitHub Release notes announcing Store availability.
-
-## Reference
-
-- Full dashboard walkthrough: [`DEVELOPER_DASHBOARD.md`](DEVELOPER_DASHBOARD.md)
-- Checkbox list: [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md)
-- Readiness notes: [`docs/release-readiness.md`](../docs/release-readiness.md)
+Update [release status](../docs/release-readiness.md) with each dashboard result. Check the public listings before recording a version as published. A [GitHub release](https://github.com/hackmods/Morris-Peoplesoft-Utilities/releases/latest) can precede either store approval.
